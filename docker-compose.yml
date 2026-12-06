@@ -21,7 +21,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command: ["sh", "-c", "mkdir -p /var/www/html/wp-content/mu-plugins /var/www/html/wp-content/themes /var/www/html/wp-content/plugins && cp -r /deploy/themes/* /var/www/html/wp-content/themes/ && cp -r /deploy/plugins/* /var/www/html/wp-content/plugins/ && cp /deploy/mu-plugins/* /var/www/html/wp-content/mu-plugins/ 2>/dev/null; apache2-foreground"]
+    command: ["sh", "-c", "cp -r /usr/src/wordpress/* /var/www/html/ && mkdir -p /var/www/html/wp-content/mu-plugins /var/www/html/wp-content/themes /var/www/html/wp-content/plugins && cp -r /deploy/themes/* /var/www/html/wp-content/themes/ && cp -r /deploy/plugins/* /var/www/html/wp-content/plugins/ && cp /deploy/mu-plugins/* /var/www/html/wp-content/mu-plugins/ 2>/dev/null; apache2-foreground"]
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
