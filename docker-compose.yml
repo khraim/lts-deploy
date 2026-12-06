@@ -1,0 +1,53 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:6.9-php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
+      WORDPRESS_DB_USER: ${MYSQL_USER}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: lts_
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_POST_REVISIONS', 5);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        define('WP_MEMORY_LIMIT', '256M');
+        define('WP_HOME', 'https://lts-staging.khraim.me');
+        define('WP_SITEURL', 'https://lts-staging.khraim.me');
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+        if (!isset($$_SERVER['HTTPS'])) { $$_SERVER['HTTPS'] = 'on'; }
+    ports:
+      - "80"
+    volumes:
+      - wp_content:/var/www/html/wp-content
+      - ./themes/blocksy:/var/www/html/wp-content/themes/blocksy
+      - ./themes/lts-theme:/var/www/html/wp-content/themes/lts-theme
+      - ./plugins/polylang:/var/www/html/wp-content/plugins/polylang
+      - ./plugins/seo-by-rank-math:/var/www/html/wp-content/plugins/seo-by-rank-math
+      - ./plugins/better-wp-security:/var/www/html/wp-content/plugins/better-wp-security
+      - ./plugins/updraftplus:/var/www/html/wp-content/plugins/updraftplus
+      - ./plugins/wp-mail-smtp:/var/www/html/wp-content/plugins/wp-mail-smtp
+
+volumes:
+  db_data:
+  wp_content:

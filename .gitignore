@@ -1,0 +1,3 @@
+# Deploy repo — ignore OS junk
+.DS_Store
+*.log
