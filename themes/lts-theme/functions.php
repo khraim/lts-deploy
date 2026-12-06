@@ -79,17 +79,11 @@ add_action( 'admin_init', function () {
     remove_action( 'admin_notices', 'blocksy_admin_notice' );
 }, 20 );
 
-// Force HTTPS for all enqueued assets (mixed content fix for reverse proxy).
-add_filter( 'script_loader_src', function ( $src ) {
-    if ( is_string( $src ) ) {
-        $src = str_replace( 'http://', 'https://', $src );
-    }
-    return $src;
+// Force HTTPS for all URLs (mixed content fix for reverse proxy).
+add_filter( 'option_home', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
 
-add_filter( 'style_loader_src', function ( $src ) {
-    if ( is_string( $src ) ) {
-        $src = str_replace( 'http://', 'https://', $src );
-    }
-    return $src;
+add_filter( 'option_siteurl', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
