@@ -87,3 +87,8 @@ add_filter( 'option_home', function ( $url ) {
 add_filter( 'option_siteurl', function ( $url ) {
     return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
+
+// Upgrade insecure requests (mixed content fix for reverse proxy).
+add_action( 'wp_head', function () {
+    echo '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">' . "\n";
+}, 1 );
