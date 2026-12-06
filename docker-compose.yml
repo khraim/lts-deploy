@@ -41,7 +41,7 @@ services:
     volumes:
       - wp_content:/var/www/html/wp-content
       - ./:/deploy:ro
-    command: ["sh", "-c", "mkdir -p /var/www/html/wp-content/mu-plugins /var/www/html/wp-content/themes /var/www/html/wp-content/plugins && cp -r /deploy/themes/* /var/www/html/wp-content/themes/ && cp -r /deploy/plugins/* /var/www/html/wp-content/plugins/ && cp /deploy/mu-plugins/* /var/www/html/wp-content/mu-plugins/ && apache2-foreground"]
+    command: ["sh", "-c", "mkdir -p /var/www/html/wp-content/mu-plugins /var/www/html/wp-content/themes /var/www/html/wp-content/plugins && cp -r /deploy/themes/* /var/www/html/wp-content/themes/ && cp -r /deploy/plugins/* /var/www/html/wp-content/plugins/ && cp /deploy/mu-plugins/* /var/www/html/wp-content/mu-plugins/ && php -r \"require '/var/www/html/wp-load.php'; \\$o=get_option('polylang',[]); if(!is_array(\\$o))\\$o=[]; \\$o['force_lang']=1; \\$o['hide_default']=1; \\$o['default_lang']='ar'; \\$o['redirect_lang']=0; \\$o['browser']=0; update_option('polylang',\\$o); echo 'Polylang configured\\n';\" && apache2-foreground"]
 
 volumes:
   db_data:
