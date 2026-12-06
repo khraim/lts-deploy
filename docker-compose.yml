@@ -40,13 +40,8 @@ services:
       - "80"
     volumes:
       - wp_content:/var/www/html/wp-content
-      - ./themes/blocksy:/var/www/html/wp-content/themes/blocksy
-      - ./themes/lts-theme:/var/www/html/wp-content/themes/lts-theme
-      - ./plugins/polylang:/var/www/html/wp-content/plugins/polylang
-      - ./plugins/seo-by-rank-math:/var/www/html/wp-content/plugins/seo-by-rank-math
-      - ./plugins/better-wp-security:/var/www/html/wp-content/plugins/better-wp-security
-      - ./plugins/updraftplus:/var/www/html/wp-content/plugins/updraftplus
-      - ./plugins/wp-mail-smtp:/var/www/html/wp-content/plugins/wp-mail-smtp
+      - ./:/deploy:ro
+    command: ["sh", "-c", "mkdir -p /var/www/html/wp-content/mu-plugins /var/www/html/wp-content/themes /var/www/html/wp-content/plugins && cp -r /deploy/themes/* /var/www/html/wp-content/themes/ && cp -r /deploy/plugins/* /var/www/html/wp-content/plugins/ && cp /deploy/mu-plugins/* /var/www/html/wp-content/mu-plugins/ && apache2-foreground"]
 
 volumes:
   db_data:
