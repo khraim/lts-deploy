@@ -92,3 +92,8 @@ add_filter( 'option_siteurl', function ( $url ) {
 add_action( 'wp_head', function () {
     echo '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">' . "\n";
 }, 1 );
+
+// Also send as HTTP header.
+add_action( 'send_headers', function () {
+    header( 'Content-Security-Policy: upgrade-insecure-requests' );
+} );
