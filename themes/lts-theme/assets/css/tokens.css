@@ -1,0 +1,65 @@
+/* Cedar & Brass tokens. Source of truth for the child theme.
+   Mirrors theme.json palette so editor and front-end agree. */
+
+:root {
+  --lts-ink: #1A1A1A;
+  --lts-forest: #123A2E;
+  --lts-forest-deep: #0C2A21;
+  --lts-ivory: #F4EFE6;
+  --lts-sand: #E3D9C8;
+  --lts-brass: #B08D57;
+  --lts-brass-light: #D6BC8A;
+  --lts-muted: #5D6B62;
+  --lts-brass-text: #8A6A3A;
+
+  --lts-radius: 12px;
+  --lts-container: 1200px;
+  --lts-gutter: clamp(1rem, 3vw, 2rem);
+}
+
+.lts-hero {
+  background: linear-gradient(135deg, var(--lts-forest-deep), var(--lts-forest));
+  color: var(--lts-ivory);
+  padding: clamp(4rem, 10vw, 8rem) var(--lts-gutter);
+  border-radius: var(--lts-radius);
+}
+
+.lts-hero__title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.lts-hero__lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  max-width: 60ch;
+  opacity: 0.9;
+}
+
+.lts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.lts-btn--primary {
+  background: var(--lts-brass);
+  color: var(--lts-forest-deep);
+}
+
+.lts-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px var(--lts-brass);
+}
+
+.lts-btn--ghost {
+  border: 1px solid currentColor;
+  color: inherit;
+}

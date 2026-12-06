@@ -1,0 +1,47 @@
+/* RTL refinements — applied when html[dir="rtl"].
+   Most layout uses logical properties; this file handles the exceptions. */
+
+html[dir="rtl"] body {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .lts-hero__title,
+html[dir="rtl"] .lts-card__title,
+html[dir="rtl"] .lts-section__title {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[dir="rtl"] .lts-hero__title {
+  letter-spacing: 0;
+}
+
+/* Arabic body rhythm. */
+html[dir="rtl"] body,
+html[dir="rtl"] p,
+html[dir="rtl"] li {
+  line-height: 1.75;
+}
+
+/* Mirror directional icons. */
+html[dir="rtl"] .lts-btn svg.lts-icon--arrow {
+  transform: scaleX(-1);
+}
+
+/* Keep phone numbers in Latin digits (not Eastern Arabic). */
+html[dir="rtl"] .lts-phone,
+html[dir="rtl"] a[href^="tel:"] {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Logical-property overrides for any legacy physical margins. */
+html[dir="rtl"] .lts-card {
+  text-align: start;
+}

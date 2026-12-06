@@ -1,0 +1,16 @@
+/*
+Theme Name: LTS Theme (Blocksy Child)
+Theme URI: https://lts.edu.jo
+Description: Child theme of Blocksy for Luolouat Tariq Schools. Cedar & Brass palette. Bilingual AR/EN with RTL.
+Author: Ahmad Khraim
+Author URI: https://khraim.me
+Template: blocksy
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lts-theme
+Tags: education, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, rtl-language-support, translation-ready
+*/
+
+/* Tokens live in assets/css/tokens.css; base + rtl in their own files.
+   All three are enqueued from functions.php. */

@@ -1,0 +1,6 @@
+# WordPress child theme — ignore OS + editor junk
+.DS_Store
+*.log
+node_modules/
+.env
+*.tmp
