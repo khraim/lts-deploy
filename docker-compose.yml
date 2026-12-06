@@ -40,9 +40,11 @@ services:
     ports:
       - "80"
     volumes:
+      - wp_core:/var/www/html
       - wp_content:/var/www/html/wp-content
       - ./:/deploy:ro
 
 volumes:
   db_data:
+  wp_core:
   wp_content:
