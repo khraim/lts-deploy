@@ -79,19 +79,7 @@ add_action( 'admin_init', function () {
 }, 20 );
 
 /**
- * Force HTTPS URLs (mixed content fix for reverse proxy).
- * Uses option filters instead of $_SERVER manipulation to avoid redirect loops.
- */
-add_filter( 'option_home', function ( $url ) {
-    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
-}, 999 );
-
-add_filter( 'option_siteurl', function ( $url ) {
-    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
-}, 999 );
-
-/**
- * Upgrade insecure requests as fallback.
+ * Upgrade insecure requests (mixed content fix for reverse proxy).
  */
 add_action( 'wp_head', function () {
     echo '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">' . "\n";
