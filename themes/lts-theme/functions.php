@@ -22,7 +22,6 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /**
  * Self-hosted fonts (Arabic + Latin). WOFF2 files go in assets/fonts/.
- * Blocksy's "Local Google Fonts" is Pro-only; we do it ourselves.
  */
 add_action( 'wp_head', function () {
     $base = set_url_scheme( get_stylesheet_directory_uri() . '/assets/fonts', 'https' );
@@ -79,11 +78,10 @@ add_action( 'admin_init', function () {
     remove_action( 'admin_notices', 'blocksy_admin_notice' );
 }, 20 );
 
-// Force HTTPS URLs (mixed content fix for reverse proxy).
-if ( ! defined( 'WP_CONTENT_URL' ) ) {
-    define( 'WP_CONTENT_URL', 'https://lts-staging.khraim.me/wp-content' );
-}
-
+/**
+ * Force HTTPS URLs (mixed content fix for reverse proxy).
+ * Uses option filters instead of $_SERVER manipulation to avoid redirect loops.
+ */
 add_filter( 'option_home', function ( $url ) {
     return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
@@ -92,20 +90,9 @@ add_filter( 'option_siteurl', function ( $url ) {
     return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
 
-// Force HTTPS detection (mixed content fix for reverse proxy).
-if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
-    $_SERVER['HTTPS'] = 'on';
-}
-if ( ! isset( $_SERVER['HTTPS'] ) ) {
-    $_SERVER['HTTPS'] = 'on';
-}
-
-// Force HTTPS in all output.
-add_action( 'template_redirect', function () {
-    $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
-    if ( $host ) {
-        ob_start( function ( $buffer ) use ( $host ) {
-            return str_replace( 'http://' . $host, 'https://' . $host, $buffer );
-        } );
-    }
+/**
+ * Upgrade insecure requests as fallback.
+ */
+add_action( 'wp_head', function () {
+    echo '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">' . "\n";
 }, 1 );
