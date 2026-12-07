@@ -51,3 +51,4 @@ volumes:
   db_data:
   wp_core:
   wp_content:
+# trigger

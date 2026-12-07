@@ -1,8 +1,7 @@
 <?php
-// Activate lts-theme (child of blocksy) on startup.
+// Activate lts-theme on startup.
 require '/var/www/html/wp-load.php';
-update_option( 'template', 'blocksy' );
-update_option( 'stylesheet', 'lts-theme' );
-echo "Theme activated: lts-theme (parent: blocksy)\n";
+switch_theme( 'blocksy', 'lts-theme' );
+echo "Theme activated: lts-theme\n";
 unlink( __FILE__ );
 ?>
