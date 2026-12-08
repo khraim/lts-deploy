@@ -1,10 +1,14 @@
 <?php
 /**
- * LTS — one-time URL and menu corrections.
+ * LTS — one-time URL corrections (v2).
  *
- * Polylang, with a static front page and `redirect_lang` off, exposes the
+ * With a static front page and `redirect_lang` off, Polylang exposes the
  * English home at /en/home/ and 301s /en/ to it. Turning `redirect_lang` on
- * makes /en/ the canonical English home. Runs once.
+ * makes /en/ the canonical English home.
+ *
+ * The value has to be written through Polylang's own options object: writing
+ * the `polylang` option directly gets overwritten when Polylang saves its
+ * in-memory options on shutdown.
  *
  * @package lts
  */
@@ -14,20 +18,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'init', function () {
-    if ( get_option( 'lts_url_fix_v1' ) ) {
+    if ( get_option( 'lts_url_fix_v2' ) ) {
         return;
     }
-    if ( ! function_exists( 'pll_get_post' ) ) {
-        return;
-    }
-
-    $options = get_option( 'polylang' );
-    if ( ! is_array( $options ) ) {
+    if ( ! function_exists( 'PLL' ) || ! function_exists( 'pll_get_post' ) ) {
         return;
     }
 
-    $options['redirect_lang'] = 1;
-    update_option( 'polylang', $options );
+    $pll = PLL();
+    if ( ! is_object( $pll ) || ! isset( $pll->options ) ) {
+        return;
+    }
+
+    $pll->options['redirect_lang'] = true;
 
     // Point every English "Home" menu item at the language root.
     $front_ar = (int) get_option( 'page_on_front' );
@@ -47,6 +50,10 @@ add_action( 'init', function () {
         }
     }
 
-    flush_rewrite_rules( false );
-    update_option( 'lts_url_fix_v1', 1 );
+    update_option( 'lts_url_fix_v2', 1 );
+
+    // Polylang saves its options on shutdown; rebuild permalinks afterwards.
+    add_action( 'shutdown', function () {
+        flush_rewrite_rules( false );
+    }, 99 );
 }, 30 );
