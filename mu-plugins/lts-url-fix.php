@@ -44,7 +44,7 @@ function lts_en_front_page_id() {
  * Persist Polylang `redirect_lang` as a boolean, after Polylang saves.
  */
 add_action( 'shutdown', function () {
-    if ( get_option( 'lts_redirect_lang_v1' ) ) {
+    if ( get_option( 'lts_redirect_lang_v2' ) ) {
         return;
     }
     if ( ! function_exists( 'pll_get_post' ) ) {
@@ -62,9 +62,9 @@ add_action( 'shutdown', function () {
 
     $check = get_option( 'polylang' );
     if ( is_array( $check ) && ! empty( $check['redirect_lang'] ) ) {
-        update_option( 'lts_redirect_lang_v1', 1 );
+        update_option( 'lts_redirect_lang_v2', 1 );
     }
-}, 999 );
+}, 9999 );
 
 /**
  * 301 /en/home/ to /en/ (safety net while the option settles).
