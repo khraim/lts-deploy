@@ -30,7 +30,7 @@ add_action( 'init', function () {
     $pages = [
         'home' => [
             'ar' => ['title'=>'الرئيسية','slug'=>'home-ar','content'=>
-                $hero('مدارس لؤلؤة طارق','تعليم واثق وبيئة دافئة تنمّي فضول الطالب من الروضة إلى المرحلة الأساسية.','قدّم طلب الالتحاق','/admissions/','احجز زيارة','/contact/') .
+                $hero('مدارس لؤلؤة طارق','تعليم واثق وبيئة دافئة تنمّي فضول الطالب من الروضة إلى المرحلة الأساسية.','قدّم طلب الالتحاق','/admissions-ar/','احجز زيارة','/contact-ar/') .
                 $section('رسالتنا', $p('نوفّر بيئة تعليمية آمنة ومحفّزة تساعد كل طالب على التعلم بثقة واكتشاف قدراته. (نص تجريبي يُستبدل بمحتوى المدرسة).')) .
                 $section('مراحلنا التعليمية', $grid([
                     $card('رياض الأطفال','برنامج تأسيسي يركّز على اللعب الهادف والمهارات الأولى. (نص تجريبي)'),
@@ -42,7 +42,7 @@ add_action( 'init', function () {
                     $card('بيئة آمنة','مساحة مدرسية منظمة تهتم بسلامة الطالب وراحته.'),
                     $card('تعلم متوازن','اهتمام بالتحصيل والقيم والمهارات معاً.'),
                 ])) .
-                $cta('ابدأ رحلة طفلك معنا','التسجيل مفتوح للعام الدراسي القادم. يسعدنا استقبال استفسارك.','تواصل مع القبول','/contact/')
+                $cta('ابدأ رحلة طفلك معنا','التسجيل مفتوح للعام الدراسي القادم. يسعدنا استقبال استفسارك.','تواصل مع القبول','/contact-ar/')
             ],
             'en' => ['title'=>'Home','slug'=>'home','content'=>
                 $hero('Luolouat Tariq Schools','A warm, confident learning environment from kindergarten to primary.','Apply for admission','/en/admissions/','Book a visit','/en/contact/') .
@@ -160,8 +160,8 @@ add_action( 'init', function () {
                     $card('2. زيارة المدرسة','تعرّف على البيئة التعليمية والتقِ بفريقنا.'),
                     $card('3. إكمال الطلب','قدّم نموذج التسجيل والمستندات المطلوبة.'),
                 ])) .
-                $section('الرسوم', $p('تُعرض تفاصيل الرسوم في صفحة الرسوم. (قيم تجريبية حالياً).') . "<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button {\"className\":\"lts-btn lts-btn--primary\"} --><div class=\"wp-block-button lts-btn lts-btn--primary\"><a class=\"wp-block-button__link wp-element-button\" href=\"/fees/\">عرض الرسوم</a></div><!-- /wp:button --></div><!-- /wp:buttons -->") .
-                $cta('جاهز للبدء؟','تواصل معنا وسنرشدك خطوة بخطوة.','تواصل معنا','/contact/')
+                $section('الرسوم', $p('تُعرض تفاصيل الرسوم في صفحة الرسوم. (قيم تجريبية حالياً).') . "<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button {\"className\":\"lts-btn lts-btn--primary\"} --><div class=\"wp-block-button lts-btn lts-btn--primary\"><a class=\"wp-block-button__link wp-element-button\" href=\"/fees-ar/\">عرض الرسوم</a></div><!-- /wp:button --></div><!-- /wp:buttons -->") .
+                $cta('جاهز للبدء؟','تواصل معنا وسنرشدك خطوة بخطوة.','تواصل معنا','/contact-ar/')
             ],
             'en' => ['title'=>'Admissions','slug'=>'admissions','content'=>
                 "<!-- wp:group {\"className\":\"lts-section\",\"layout\":{\"type\":\"constrained\"}} --><div class=\"wp-block-group lts-section\"><!-- wp:heading {\"level\":1,\"className\":\"lts-section__title\"} --><h1 class=\"wp-block-heading lts-section__title\">Admissions</h1><!-- /wp:heading -->".$p('We welcome your family to Luolouat Tariq Schools. Clear steps and support at every stage. (Placeholder)')."</div><!-- /wp:group -->" .
