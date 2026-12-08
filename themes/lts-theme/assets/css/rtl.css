@@ -1,47 +1,158 @@
-/* RTL refinements — applied when html[dir="rtl"].
-   Most layout uses logical properties; this file handles the exceptions. */
+/* ==========================================================================
+   LTS — RTL + Arabic typography
+   Layout is written with logical properties, so this file only fixes type,
+   tracking, and the few directional details that are not symmetric.
+   ========================================================================== */
 
 html[dir="rtl"] body {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: var(--lts-font-body-ar);
+  font-size: 1.06rem;
+  line-height: 1.8;
 }
 
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
 html[dir="rtl"] h3,
 html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] .wp-block-heading,
 html[dir="rtl"] .lts-hero__title,
+html[dir="rtl"] .lts-pagehead__title,
+html[dir="rtl"] .lts-section__title,
 html[dir="rtl"] .lts-card__title,
-html[dir="rtl"] .lts-section__title {
-  font-family: 'Noto Kufi Arabic', sans-serif;
+html[dir="rtl"] .lts-program__title,
+html[dir="rtl"] .lts-quote__text,
+html[dir="rtl"] .ct-header .site-title,
+html[dir="rtl"] .lts-footer__logo {
+  font-family: var(--lts-font-display-ar);
   letter-spacing: 0;
-  line-height: 1.35;
+  line-height: 1.45;
+  font-weight: 600;
 }
 
 html[dir="rtl"] .lts-hero__title {
-  letter-spacing: 0;
+  max-width: 22ch;
+  font-size: clamp(2.1rem, 4.9vw, 3.6rem);
+  line-height: 1.4;
 }
 
-/* Arabic body rhythm. */
-html[dir="rtl"] body,
+html[dir="rtl"] .lts-pagehead__title {
+  max-width: 26ch;
+  font-size: clamp(1.95rem, 4.2vw, 2.95rem);
+  line-height: 1.45;
+}
+
+html[dir="rtl"] h2,
+html[dir="rtl"] .lts-section__title {
+  line-height: 1.5;
+}
+
 html[dir="rtl"] p,
 html[dir="rtl"] li {
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
-/* Mirror directional icons. */
-html[dir="rtl"] .lts-btn svg.lts-icon--arrow {
-  transform: scaleX(-1);
+html[dir="rtl"] .lts-prose p {
+  font-size: 1.07rem;
+  line-height: 1.9;
 }
 
-/* Keep phone numbers in Latin digits (not Eastern Arabic). */
+/* Labels: Arabic does not use uppercase tracking. */
+html[dir="rtl"] .lts-eyebrow,
+html[dir="rtl"] .lts-fact strong,
+html[dir="rtl"] .lts-footer__title,
+html[dir="rtl"] .lts-quote__cite,
+html[dir="rtl"] .lts-table thead th {
+  font-family: var(--lts-font-body-ar);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+
+html[dir="rtl"] .lts-fact strong,
+html[dir="rtl"] .lts-footer__title,
+html[dir="rtl"] .lts-quote__cite {
+  font-size: 0.75rem;
+}
+
+/* Buttons and chrome type. */
+html[dir="rtl"] .lts-btn,
+html[dir="rtl"] .wp-block-button.lts-btn .wp-block-button__link,
+html[dir="rtl"] html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+  font-family: var(--lts-font-body-ar);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.86rem !important;
+}
+
+html[dir="rtl"] html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+}
+
+html[dir="rtl"] .lts-eyebrow {
+  gap: 0.6rem;
+}
+
+/* Quote: Kufi needs looser leading. */
+html[dir="rtl"] .lts-quote__text {
+  font-size: clamp(1.4rem, 2.7vw, 2.05rem);
+  line-height: 1.65;
+  max-width: 30ch;
+}
+
+/* Numbers stay Latin and tabular in Arabic text. */
 html[dir="rtl"] .lts-phone,
-html[dir="rtl"] a[href^="tel:"] {
+html[dir="rtl"] a[href^="tel:"],
+html[dir="rtl"] .lts-hours td,
+html[dir="rtl"] .lts-table td:last-child,
+html[dir="rtl"] .lts-program::before,
+html[dir="rtl"] .lts-step::before,
+html[dir="rtl"] .lts-feature::before {
+  font-family: var(--lts-font-body);
   direction: ltr;
   unicode-bidi: embed;
   font-variant-numeric: tabular-nums;
 }
 
-/* Logical-property overrides for any legacy physical margins. */
-html[dir="rtl"] .lts-card {
-  text-align: start;
+/* Directional icons mirror. */
+html[dir="rtl"] .lts-btn svg.lts-icon--arrow {
+  transform: scaleX(-1);
+}
+
+/* Hover underline should grow from the right in RTL. */
+html[dir="rtl"] html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a::after {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .lts-program::after { transform-origin: right; }
+
+/* Arabic list checks keep their shape but sit on the right. */
+html[dir="rtl"] ul.lts-list li::before {
+  transform: rotate(-40deg);
+  inset-inline-start: 0.2rem;
+}
+
+/* Footer brand dot spacing already logical; just tune the wordmark. */
+html[dir="rtl"] .lts-footer__logo {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  line-height: 1.6;
+}
+
+html[dir="rtl"] .lts-footer__menu a,
+html[dir="rtl"] .lts-footer__contact p,
+html[dir="rtl"] .lts-footer__tagline {
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+/* Keep form/table headers readable. */
+html[dir="rtl"] .lts-table thead th {
+  font-weight: 600;
+}
+
+/* Mobile nav a touch larger for Arabic. */
+html[dir="rtl"] #offcanvas .mobile-menu > ul > li > a {
+  font-size: 1.05rem;
 }

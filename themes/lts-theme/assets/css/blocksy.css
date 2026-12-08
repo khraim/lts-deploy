@@ -1,0 +1,240 @@
+/* ==========================================================================
+   LTS — Blocksy overrides
+   Header, navigation, mobile panel, and the small set of parent styles we
+   need to re-point at the Cedar & Brass language. Nothing here touches parent
+   PHP or saved block markup.
+   ========================================================================== */
+
+/* Header ------------------------------------------------------------------ */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--lts-ivory);
+  border-block-end: 1px solid var(--lts-line);
+  transition: box-shadow 0.2s var(--lts-ease);
+}
+
+#header:hover { box-shadow: 0 12px 30px -30px rgba(12, 42, 33, 0.5); }
+
+html body[data-header*="type-1"] { --header-height: 84px; }
+
+html body[data-header*="type-1"] .ct-header [data-row*="middle"] {
+  --height: 84px;
+  background-color: var(--lts-ivory);
+  background-image: none;
+}
+
+html body[data-header*="type-1"] .ct-header [data-row*="middle"] > div {
+  padding-inline: 0;
+}
+
+.ct-header .ct-container {
+  padding-inline: var(--lts-gutter);
+}
+
+@media (max-width: 689.98px) {
+  html body[data-header*="type-1"] { --header-height: 68px; }
+
+  html body[data-header*="type-1"] .ct-header [data-row*="middle"] {
+    --height: 68px;
+  }
+}
+
+/* Brand ------------------------------------------------------------------- */
+.ct-header .site-title {
+  font-family: var(--lts-font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+
+.ct-header .site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--lts-forest-deep) !important;
+  text-decoration: none;
+}
+
+.ct-header .site-title a::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lts-brass);
+  box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.14);
+}
+
+/* Navigation -------------------------------------------------------------- */
+.header-menu-1 > ul,
+.mobile-menu > ul {
+  gap: clamp(0.75rem, 1.6vw, 1.55rem);
+}
+
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+  position: relative;
+  padding-block: 0.55rem;
+  font-family: var(--lts-font-body);
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lts-forest-deep) !important;
+  transition: color 0.15s var(--lts-ease);
+}
+
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0.15rem;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--lts-brass);
+  transform: scaleX(0);
+  transform-origin: var(--lts-origin, left);
+  transition: transform 0.2s var(--lts-ease);
+}
+
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a:hover,
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li.current-menu-item > a,
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li.current-menu-ancestor > a {
+  color: var(--lts-brass-text) !important;
+}
+
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a:hover::after,
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li.current-menu-item > a::after,
+html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li.current-menu-ancestor > a::after {
+  transform: scaleX(1);
+}
+
+/* Dropdowns */
+.ct-header .sub-menu {
+  padding: 0.5rem 0;
+  background: #FFFDF8;
+  border: 1px solid var(--lts-line);
+  border-radius: var(--lts-radius-sm);
+  box-shadow: var(--lts-shadow);
+}
+
+.ct-header .sub-menu .ct-menu-link {
+  padding: 0.55rem 1.1rem !important;
+  color: var(--lts-forest-deep) !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.ct-header .sub-menu .ct-menu-link:hover {
+  color: var(--lts-brass-text) !important;
+  background: rgba(227, 217, 200, 0.35);
+}
+
+/* Search — not needed on a brochure site. */
+.ct-header-search { display: none !important; }
+
+/* Language pill in the nav (injected in the menu by functions.php). */
+.lts-lang-item > a.ct-menu-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  padding: 0.42rem 0.7rem !important;
+  border: 1px solid rgba(18, 58, 46, 0.24);
+  border-radius: 999px;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.08em !important;
+  color: var(--lts-brass-text) !important;
+  line-height: 1;
+}
+
+.lts-lang-item > a.ct-menu-link::after { display: none; }
+
+.lts-lang-item > a.ct-menu-link:hover {
+  background: var(--lts-forest);
+  border-color: var(--lts-forest);
+  color: var(--lts-ivory) !important;
+}
+
+/* Mobile panel ------------------------------------------------------------ */
+#offcanvas .ct-panel-inner {
+  background: var(--lts-forest-deep) !important;
+}
+
+#offcanvas .ct-panel-content-inner {
+  padding-inline: var(--lts-gutter);
+}
+
+html body[data-header*="type-1"] [data-id="mobile-menu"] {
+  --theme-font-size: 1.05rem;
+  --theme-font-weight: 500;
+}
+
+#offcanvas .mobile-menu > ul > li > a {
+  padding-block: 0.85rem;
+  border-block-end: 1px solid rgba(244, 239, 230, 0.12);
+  color: var(--lts-ivory);
+}
+
+#offcanvas .mobile-menu > ul > li > a:hover { color: var(--lts-brass-light); }
+
+#offcanvas .lts-lang-item > a.ct-menu-link {
+  margin-block-start: 1.25rem;
+  border-color: rgba(244, 239, 230, 0.3);
+  color: var(--lts-brass-light) !important;
+}
+
+.ct-header-trigger .ct-icon { fill: var(--lts-forest-deep); }
+
+/* Page chrome ------------------------------------------------------------- */
+/* We render our own page headers inside the content. */
+#main .hero-section { display: none !important; }
+
+#main .ct-container-full[data-vertical-spacing] { padding-block: 0; }
+
+#main .entry-content {
+  margin-block-start: 0;
+}
+
+/* Blocksy's default footer is replaced by the theme footer. */
+.ct-footer { display: none !important; }
+
+body { background: var(--lts-ivory); }
+
+/* Content width ----------------------------------------------------------- */
+.entry-content > .wp-block-group,
+.entry-content > .wp-block-cover,
+.entry-content > .wp-block-columns {
+  margin-block: 0;
+}
+
+.wp-block-table { margin-block: 0; }
+
+/* Small parent typography corrections. */
+.entry-content ul,
+.entry-content ol {
+  padding-inline-start: 1.25rem;
+}
+
+.entry-content li { margin-block-end: 0.35rem; }
+
+.entry-content blockquote {
+  border-inline-start: 3px solid var(--lts-brass);
+  padding-inline-start: 1.25rem;
+  font-family: var(--lts-font-display);
+  font-size: 1.2rem;
+  color: var(--lts-forest-deep);
+}
+
+/* Keep the editor and front end honest on wide images. */
+.entry-content img { border-radius: var(--lts-radius-sm); }
+
+/* Admin bar offset for the sticky header. */
+.admin-bar #header { top: 32px; }
+
+@media (max-width: 782px) {
+  .admin-bar #header { top: 46px; }
+}

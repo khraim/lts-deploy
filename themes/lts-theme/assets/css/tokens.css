@@ -1,65 +1,53 @@
-/* Cedar & Brass tokens. Source of truth for the child theme.
-   Mirrors theme.json palette so editor and front-end agree. */
+/* ==========================================================================
+   LTS — Cedar & Brass tokens
+   Source of truth for the child theme. Mirrors theme.json so the editor and
+   the front end agree. Nothing here should reference Blocksy internals.
+   ========================================================================== */
 
 :root {
-  --lts-ink: #1A1A1A;
+  /* Palette */
   --lts-forest: #123A2E;
   --lts-forest-deep: #0C2A21;
+  --lts-forest-soft: #1C4A3B;
   --lts-ivory: #F4EFE6;
   --lts-sand: #E3D9C8;
   --lts-brass: #B08D57;
   --lts-brass-light: #D6BC8A;
-  --lts-muted: #5D6B62;
   --lts-brass-text: #8A6A3A;
+  --lts-ink: #1A1A1A;
+  --lts-muted: #5D6B62;
+  --lts-line: rgba(18, 58, 46, 0.12);
+  --lts-line-light: rgba(244, 239, 230, 0.2);
 
-  --lts-radius: 12px;
-  --lts-container: 1200px;
-  --lts-gutter: clamp(1rem, 3vw, 2rem);
-}
+  /* Layout */
+  --lts-container: 1240px;
+  --lts-reading: 68ch;
+  --lts-gutter: clamp(1.25rem, 4vw, 3rem);
+  --lts-section-y: clamp(3.5rem, 8vw, 7rem);
+  --lts-band-y: clamp(3.5rem, 7vw, 6.5rem);
 
-.lts-hero {
-  background: linear-gradient(135deg, var(--lts-forest-deep), var(--lts-forest));
-  color: var(--lts-ivory);
-  padding: clamp(4rem, 10vw, 8rem) var(--lts-gutter);
-  border-radius: var(--lts-radius);
-}
+  /* Shape */
+  --lts-radius-sm: 8px;
+  --lts-radius: 14px;
+  --lts-radius-lg: 22px;
 
-.lts-hero__title {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 1rem;
-}
+  /* Type */
+  --lts-font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --lts-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --lts-font-display-ar: 'Noto Kufi Arabic', 'Segoe UI', sans-serif;
+  --lts-font-body-ar: 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
 
-.lts-hero__lede {
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  max-width: 60ch;
-  opacity: 0.9;
-}
+  --lts-text-xs: 0.78rem;
+  --lts-text-sm: 0.9rem;
+  --lts-text-base: 1.0625rem;
 
-.lts-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .85rem 1.5rem;
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
+  /* Motion */
+  --lts-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-.lts-btn--primary {
-  background: var(--lts-brass);
-  color: var(--lts-forest-deep);
-}
+  /* Depth */
+  --lts-shadow-sm: 0 1px 2px rgba(12, 42, 33, 0.06), 0 8px 24px -18px rgba(12, 42, 33, 0.35);
+  --lts-shadow: 0 2px 4px rgba(12, 42, 33, 0.05), 0 24px 48px -32px rgba(12, 42, 33, 0.4);
 
-.lts-btn--primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -8px var(--lts-brass);
-}
-
-.lts-btn--ghost {
-  border: 1px solid currentColor;
-  color: inherit;
+  /* Decorative geometric rosette, drawn in brass. Used at low opacity. */
+  --lts-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='1'%3E%3Ccircle cx='120' cy='120' r='78'/%3E%3Ccircle cx='120' cy='120' r='54'/%3E%3Crect x='64' y='64' width='112' height='112' transform='rotate(45 120 120)'/%3E%3Crect x='64' y='64' width='112' height='112'/%3E%3Cpath d='M120 18v204M18 120h204M48 48l144 144M192 48L48 192'/%3E%3C/g%3E%3C/svg%3E");
 }

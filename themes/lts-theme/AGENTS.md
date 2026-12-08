@@ -5,7 +5,7 @@ Child theme of Blocksy for Luolouat Tariq Schools (lts.edu.jo).
 ## Stack
 - Parent: Blocksy (free, CreativeThemes). Do not modify the parent.
 - Child: this repo. All custom work goes here.
-- CSS layers: tokens.css → base.css → rtl.css (enqueued in that order).
+- CSS layers: tokens.css → base.css → components.css → blocksy.css → rtl.css (enqueued in that order). Parent Blocksy CSS loads first.
 - Fonts: self-hosted WOFF2 in assets/fonts/ (Fraunces, Inter, Noto Kufi Arabic, IBM Plex Sans Arabic). Blocksy "Local Google Fonts" is Pro-only; we self-host.
 - Patterns: PHP files in /patterns, registered under the "LTS" category.
 
