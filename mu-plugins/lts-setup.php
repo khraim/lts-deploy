@@ -50,7 +50,7 @@ add_action( 'init', function () {
             $existing = $model->get_languages_list();
             $slugs = is_array($existing) ? array_map( function( $l ) { return $l->slug; }, $existing ) : [];
             if ( ! in_array( 'ar', $slugs, true ) ) {
-                $model->add_language( [ 'name' => 'العربية', 'slug' => 'ar', 'locale' => 'ar', 'rtl' => 1, 'flag' => 'arab', 'term_group' => 0 ] );
+                $model->add_language( [ 'name' => 'العربية', 'slug' => 'ar', 'locale' => 'ar', 'rtl' => 1, 'flag' => 'jo', 'term_group' => 0 ] );
             }
             if ( ! in_array( 'en', $slugs, true ) ) {
                 $model->add_language( [ 'name' => 'English', 'slug' => 'en', 'locale' => 'en_US', 'rtl' => 0, 'flag' => 'us', 'term_group' => 1 ] );
