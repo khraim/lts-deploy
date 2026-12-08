@@ -1,14 +1,13 @@
 <?php
 /**
- * LTS — one-time URL corrections (v2).
+ * LTS — one-time URL corrections (v3).
  *
  * With a static front page and `redirect_lang` off, Polylang exposes the
- * English home at /en/home/ and 301s /en/ to it. Turning `redirect_lang` on
- * makes /en/ the canonical English home.
+ * English home at /en/home/ and redirects /en/ to it. Turning `redirect_lang`
+ * on makes /en/ the canonical English home.
  *
- * The value has to be written through Polylang's own options object: writing
- * the `polylang` option directly gets overwritten when Polylang saves its
- * in-memory options on shutdown.
+ * The write runs on `shutdown` at priority 999, after Polylang has persisted
+ * its own options, otherwise Polylang's in-memory copy overwrites the change.
  *
  * @package lts
  */
@@ -17,20 +16,21 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-add_action( 'init', function () {
-    if ( get_option( 'lts_url_fix_v2' ) ) {
+add_action( 'shutdown', function () {
+    if ( get_option( 'lts_url_fix_v3' ) ) {
         return;
     }
-    if ( ! function_exists( 'PLL' ) || ! function_exists( 'pll_get_post' ) ) {
-        return;
-    }
-
-    $pll = PLL();
-    if ( ! is_object( $pll ) || ! isset( $pll->options ) ) {
+    if ( ! function_exists( 'pll_get_post' ) ) {
         return;
     }
 
-    $pll->options['redirect_lang'] = true;
+    $options = get_option( 'polylang' );
+    if ( ! is_array( $options ) ) {
+        return;
+    }
+
+    $options['redirect_lang'] = 1;
+    update_option( 'polylang', $options );
 
     // Point every English "Home" menu item at the language root.
     $front_ar = (int) get_option( 'page_on_front' );
@@ -50,10 +50,6 @@ add_action( 'init', function () {
         }
     }
 
-    update_option( 'lts_url_fix_v2', 1 );
-
-    // Polylang saves its options on shutdown; rebuild permalinks afterwards.
-    add_action( 'shutdown', function () {
-        flush_rewrite_rules( false );
-    }, 99 );
-}, 30 );
+    flush_rewrite_rules( false );
+    update_option( 'lts_url_fix_v3', 1 );
+}, 999 );
