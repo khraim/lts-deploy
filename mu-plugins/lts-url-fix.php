@@ -2,13 +2,15 @@
 /**
  * LTS — English home URL corrections.
  *
- * Polylang keeps the static front page's own permalink as the English home
- * (/en/home/) instead of /en/. We normalise it:
+ * Polylang, with a static front page and `redirect_lang` off, treats the
+ * translated front page's own permalink (/en/home/) as the English home and
+ * bounces /en/ to it. Turning `redirect_lang` on makes the language root
+ * (/en/) the English home.
  *
- * 1. /en/home/ permanently redirects to /en/.
- * 2. The English "Home" menu item points at /en/.
- *
- * The language switcher already links to the language root.
+ * Polylang 3.7+ validates option types, so the value is written as a real
+ * boolean and the write happens on `shutdown` at priority 999, after Polylang
+ * has persisted its own options. A safety redirect and a menu filter keep the
+ * English home correct even if the option write is rejected.
  *
  * @package lts
  */
@@ -39,18 +41,33 @@ function lts_en_front_page_id() {
 }
 
 /**
- * One-time permalink rebuild so the language root rules exist on every site.
+ * Persist Polylang `redirect_lang` as a boolean, after Polylang saves.
  */
 add_action( 'shutdown', function () {
-    if ( get_option( 'lts_flush_v2' ) ) {
+    if ( get_option( 'lts_redirect_lang_v1' ) ) {
         return;
     }
+    if ( ! function_exists( 'pll_get_post' ) ) {
+        return;
+    }
+
+    $options = get_option( 'polylang' );
+    if ( ! is_array( $options ) ) {
+        return;
+    }
+
+    $options['redirect_lang'] = true;
+    update_option( 'polylang', $options );
     flush_rewrite_rules( false );
-    update_option( 'lts_flush_v2', 1 );
+
+    $check = get_option( 'polylang' );
+    if ( is_array( $check ) && ! empty( $check['redirect_lang'] ) ) {
+        update_option( 'lts_redirect_lang_v1', 1 );
+    }
 }, 999 );
 
 /**
- * 301 /en/home/ to /en/.
+ * 301 /en/home/ to /en/ (safety net while the option settles).
  */
 add_action( 'template_redirect', function () {
     if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
