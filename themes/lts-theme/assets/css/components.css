@@ -848,6 +848,21 @@ ol.lts-list li::before {
 
 .lts-prose .lts-card__title:first-child { margin-top: 0; }
 
+
+/* Core layout gaps must not open ivory seams between full-bleed sections. */
+.entry-content > .lts-band,
+.entry-content > .lts-hero,
+.entry-content > .lts-pagehead,
+.entry-content > .lts-section {
+  margin-block: 0;
+}
+
+/* Keep accents inside the dark bands. */
+.lts-band--forest .lts-quote__cite,
+.lts-band--forest .lts-eyebrow--light {
+  color: var(--lts-brass-light);
+}
+
 /* Responsive ------------------------------------------------------------- */
 @media (max-width: 900px) {
   .lts-split {
