@@ -71,34 +71,50 @@ html body[data-header*="type-1"] .ct-header [data-row*="middle"] > div {
 /* Navigation -------------------------------------------------------------- */
 .header-menu-1 > ul,
 .mobile-menu > ul {
-  gap: clamp(0.2rem, 1.1vw, 1.1rem);
+  gap: clamp(0.15rem, 0.9vw, 0.75rem);
 }
 
 html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
   position: relative;
   padding-block: 0.55rem;
-  padding-inline: 0.45rem;
+  padding-inline: 0.35rem;
   font-family: var(--lts-font-body);
-  font-size: 0.73rem !important;
+  font-size: 0.7rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--lts-forest-deep) !important;
   white-space: nowrap;
   transition: color 0.15s var(--lts-ease);
 }
 
-/* Keep the 9-item bilingual menu on one row at desktop widths. */
-@media (min-width: 1000px) and (max-width: 1280px) {
-  .header-menu-1 > ul { gap: 0.1rem; }
-  html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
-    padding-inline: 0.35rem;
-    font-size: 0.68rem !important;
-    letter-spacing: 0.04em;
+/* Safety net: if Blocksy's responsive menu still collapses items into "More",
+   render the overflow list flat on desktop so no page is hidden. */
+@media (min-width: 1000px) {
+  #header .more-items-container > a.ct-menu-link,
+  #header .more-items-container > .ct-toggle-dropdown-desktop-ghost { display: none !important; }
+  #header .more-items-container > .sub-menu {
+    position: static !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: inherit;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    min-width: 0 !important;
   }
-  html[dir="rtl"] body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
-    font-size: 0.8rem !important;
-    letter-spacing: 0;
+  #header .more-items-container > .sub-menu > li > a {
+    padding-block: 0.55rem;
+    padding-inline: 0.35rem;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.04em;
   }
 }
 
