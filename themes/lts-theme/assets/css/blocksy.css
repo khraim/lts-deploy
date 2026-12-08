@@ -71,19 +71,35 @@ html body[data-header*="type-1"] .ct-header [data-row*="middle"] > div {
 /* Navigation -------------------------------------------------------------- */
 .header-menu-1 > ul,
 .mobile-menu > ul {
-  gap: clamp(0.75rem, 1.6vw, 1.55rem);
+  gap: clamp(0.2rem, 1.1vw, 1.1rem);
 }
 
 html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
   position: relative;
   padding-block: 0.55rem;
+  padding-inline: 0.45rem;
   font-family: var(--lts-font-body);
-  font-size: 0.76rem !important;
+  font-size: 0.73rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lts-forest-deep) !important;
+  white-space: nowrap;
   transition: color 0.15s var(--lts-ease);
+}
+
+/* Keep the 9-item bilingual menu on one row at desktop widths. */
+@media (min-width: 1000px) and (max-width: 1280px) {
+  .header-menu-1 > ul { gap: 0.1rem; }
+  html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+    padding-inline: 0.35rem;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.04em;
+  }
+  html[dir="rtl"] body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+    font-size: 0.8rem !important;
+    letter-spacing: 0;
+  }
 }
 
 html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a::after {

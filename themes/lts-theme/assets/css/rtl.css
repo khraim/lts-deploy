@@ -86,9 +86,17 @@ html[dir="rtl"] html body[data-header*="type-1"] .ct-header [data-id="menu"] > u
   font-size: 0.86rem !important;
 }
 
-html[dir="rtl"] html body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
-  font-size: 0.88rem !important;
+html[dir="rtl"] body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+  font-size: 0.84rem !important;
   font-weight: 600 !important;
+  padding-inline: 0.4rem;
+}
+
+@media (min-width: 1000px) and (max-width: 1320px) {
+  html[dir="rtl"] body[data-header*="type-1"] .ct-header [data-id="menu"] > ul > li > a {
+    font-size: 0.8rem !important;
+    padding-inline: 0.28rem;
+  }
 }
 
 html[dir="rtl"] .lts-eyebrow {
@@ -106,14 +114,21 @@ html[dir="rtl"] .lts-quote__text {
 html[dir="rtl"] .lts-phone,
 html[dir="rtl"] a[href^="tel:"],
 html[dir="rtl"] .lts-hours td,
-html[dir="rtl"] .lts-table td:last-child,
-html[dir="rtl"] .lts-program::before,
-html[dir="rtl"] .lts-step::before,
-html[dir="rtl"] .lts-feature::before {
+html[dir="rtl"] .lts-table td:last-child {
   font-family: var(--lts-font-body);
   direction: ltr;
   unicode-bidi: embed;
   font-variant-numeric: tabular-nums;
+}
+
+/* Decorative counters use tabular Latin numerals but keep parent direction
+   so logical inset positioning resolves to the correct physical side. */
+html[dir="rtl"] .lts-program::before,
+html[dir="rtl"] .lts-step::before,
+html[dir="rtl"] .lts-feature::before {
+  font-family: var(--lts-font-body);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
 }
 
 /* Directional icons mirror. */
