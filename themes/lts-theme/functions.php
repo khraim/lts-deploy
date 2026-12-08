@@ -125,3 +125,13 @@ add_filter( 'includes_url', function ( $url ) {
 add_action( 'wp_head', function () {
     echo '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">' . "\n";
 }, 1 );
+
+// Force HTTPS in all output (mixed content fix for reverse proxy).
+add_action( 'template_redirect', function () {
+    $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
+    if ( $host ) {
+        ob_start( function ( $buffer ) use ( $host ) {
+            return str_replace( 'http://' . $host, 'https://' . $host, $buffer );
+        } );
+    }
+}, 1 );
