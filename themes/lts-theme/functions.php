@@ -96,6 +96,15 @@ add_filter( 'style_loader_src', function ( $src ) {
 }, 999 );
 
 // Force HTTPS for all URLs (mixed content fix for reverse proxy).
+// Force HTTPS for all URLs (mixed content fix for reverse proxy).
+add_filter( 'option_home', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
+}, 999 );
+
+add_filter( 'option_siteurl', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
+}, 999 );
+
 add_filter( 'content_url', function ( $url ) {
     return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
