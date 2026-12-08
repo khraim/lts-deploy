@@ -79,32 +79,8 @@ add_action( 'admin_init', function () {
 }, 20 );
 
 /**
- * Force HTTPS for all enqueued assets (mixed content fix for reverse proxy).
+ * Force HTTPS for all URLs (mixed content fix for reverse proxy).
  */
-add_filter( 'script_loader_src', function ( $src ) {
-    if ( is_string( $src ) ) {
-        $src = str_replace( 'http://', 'https://', $src );
-    }
-    return $src;
-}, 999 );
-
-add_filter( 'style_loader_src', function ( $src ) {
-    if ( is_string( $src ) ) {
-        $src = str_replace( 'http://', 'https://', $src );
-    }
-    return $src;
-}, 999 );
-
-// Force HTTPS for all URLs (mixed content fix for reverse proxy).
-// Force HTTPS for all URLs (mixed content fix for reverse proxy).
-add_filter( 'option_home', function ( $url ) {
-    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
-}, 999 );
-
-add_filter( 'option_siteurl', function ( $url ) {
-    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
-}, 999 );
-
 add_filter( 'content_url', function ( $url ) {
     return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
@@ -121,17 +97,9 @@ add_filter( 'includes_url', function ( $url ) {
     return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
 }, 999 );
 
-// Upgrade insecure requests as fallback.
+/**
+ * Upgrade insecure requests as fallback.
+ */
 add_action( 'wp_head', function () {
     echo '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">' . "\n";
-}, 1 );
-
-// Force HTTPS in all output (mixed content fix for reverse proxy).
-add_action( 'template_redirect', function () {
-    $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
-    if ( $host ) {
-        ob_start( function ( $buffer ) use ( $host ) {
-            return str_replace( 'http://' . $host, 'https://' . $host, $buffer );
-        } );
-    }
 }, 1 );
