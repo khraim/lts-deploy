@@ -95,15 +95,22 @@ add_filter( 'style_loader_src', function ( $src ) {
     return $src;
 }, 999 );
 
-// Force HTTPS in all output (mixed content fix for reverse proxy).
-add_action( 'template_redirect', function () {
-    $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
-    if ( $host ) {
-        ob_start( function ( $buffer ) use ( $host ) {
-            return str_replace( 'http://' . $host, 'https://' . $host, $buffer );
-        } );
-    }
-}, 1 );
+// Force HTTPS for all URLs (mixed content fix for reverse proxy).
+add_filter( 'content_url', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
+}, 999 );
+
+add_filter( 'plugins_url', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
+}, 999 );
+
+add_filter( 'theme_root_uri', function ( $theme_root_uri ) {
+    return is_string( $theme_root_uri ) ? set_url_scheme( $theme_root_uri, 'https' ) : $theme_root_uri;
+}, 999 );
+
+add_filter( 'includes_url', function ( $url ) {
+    return is_string( $url ) ? set_url_scheme( $url, 'https' ) : $url;
+}, 999 );
 
 // Upgrade insecure requests as fallback.
 add_action( 'wp_head', function () {
