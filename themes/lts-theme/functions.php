@@ -131,7 +131,8 @@ add_action( 'template_redirect', function () {
     $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
     if ( $host ) {
         ob_start( function ( $buffer ) use ( $host ) {
-            return str_replace( 'http://' . $host, 'https://' . $host, $buffer );
+            $buffer = str_replace( 'http://' . $host, 'https://' . $host, $buffer );
+            return $buffer . '<!-- OB_START_RAN -->';
         } );
     }
 }, 1 );
