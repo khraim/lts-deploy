@@ -1183,14 +1183,13 @@ add_action( 'init', function () {
                         'lts-contact-grid',
                         lts_v2_contact_card( 'واتساب', 'راسلنا مباشرة', '+962 79 604 0713', 'أسرع قناة للاستفسارات وحجز الزيارات.', 'افتح واتساب', 'https://wa.me/962796040713' )
                         . lts_v2_contact_card( 'البريد الإلكتروني', 'للاستفسارات التفصيلية', 'ahmad@lts.edu.jo', 'مناسب للمستندات والأسئلة التي تحتاج تفصيلاً.', 'أرسل بريداً', 'mailto:ahmad@lts.edu.jo' )
-                        . lts_v2_contact_card( 'الهاتف', 'خلال ساعات الدوام', '(06) 505 8865', 'اتصل بنا وسنحوّلك للشخص المسؤول.', 'اتصل الآن', 'tel:+96265058865' )
                         . lts_v2_contact_card( 'زيارة المدرسة', 'شارع بيتا 12، طبربور', 'عمّان، الأردن', 'نرحّب بالزيارات خلال ساعات الدوام.', 'الموقع على الخريطة', 'https://goo.gl/maps/8Kikpuvevx5FbrnJA' )
                     )
                 )
                 . lts_v2_band(
                     lts_v2_group(
                         'lts-split',
-                        lts_v2_group( 'lts-split__rail', lts_v2_eyebrow( 'الدوام' ) . lts_v2_h( 'ساعات الدوام' ) . lts_v2_p( 'نستقبل الزيارات والاتصالات خلال الساعات التالية.', 'lts-section__lede' ) )
+                        lts_v2_group( 'lts-split__rail', lts_v2_eyebrow( 'الدوام' ) . lts_v2_h( 'ساعات الدوام' ) . lts_v2_p( 'نستقبل الزيارات خلال الساعات التالية.', 'lts-section__lede' ) )
                         . lts_v2_group(
                             'lts-prose',
                             lts_v2_hours_table( [
@@ -1227,14 +1226,13 @@ add_action( 'init', function () {
                         'lts-contact-grid',
                         lts_v2_contact_card( 'WhatsApp', 'Message us directly', '+962 79 604 0713', 'The fastest channel for questions and booking a visit.', 'Open WhatsApp', 'https://wa.me/962796040713' )
                         . lts_v2_contact_card( 'Email', 'For detailed questions', 'ahmad@lts.edu.jo', 'Best for documents and questions that need detail.', 'Send an email', 'mailto:ahmad@lts.edu.jo' )
-                        . lts_v2_contact_card( 'Phone', 'During school hours', '(06) 505 8865', 'Call us and we will connect you to the right person.', 'Call now', 'tel:+96265058865' )
                         . lts_v2_contact_card( 'Visit the school', 'Beta St 12, Tabarbour', 'Amman, Jordan', 'Visits are welcome during school hours.', 'View on the map', 'https://goo.gl/maps/8Kikpuvevx5FbrnJA' )
                     )
                 )
                 . lts_v2_band(
                     lts_v2_group(
                         'lts-split',
-                        lts_v2_group( 'lts-split__rail', lts_v2_eyebrow( 'Hours' ) . lts_v2_h( 'School hours' ) . lts_v2_p( 'We welcome visits and calls during the hours below.', 'lts-section__lede' ) )
+                        lts_v2_group( 'lts-split__rail', lts_v2_eyebrow( 'Hours' ) . lts_v2_h( 'School hours' ) . lts_v2_p( 'We welcome visits during the hours below.', 'lts-section__lede' ) )
                         . lts_v2_group(
                             'lts-prose',
                             lts_v2_hours_table( [
