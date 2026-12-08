@@ -39,6 +39,17 @@ function lts_en_front_page_id() {
 }
 
 /**
+ * One-time permalink rebuild so the language root rules exist on every site.
+ */
+add_action( 'wp_loaded', function () {
+    if ( get_option( 'lts_flush_v1' ) ) {
+        return;
+    }
+    flush_rewrite_rules( false );
+    update_option( 'lts_flush_v1', 1 );
+}, 99 );
+
+/**
  * 301 /en/home/ to /en/.
  */
 add_action( 'template_redirect', function () {
