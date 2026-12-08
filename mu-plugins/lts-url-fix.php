@@ -7,10 +7,10 @@
  * bounces /en/ to it. Turning `redirect_lang` on makes the language root
  * (/en/) the English home.
  *
- * Polylang 3.7+ validates option types, so the value is written as a real
- * boolean and the write happens on `shutdown` at priority 999, after Polylang
- * has persisted its own options. A safety redirect and a menu filter keep the
- * English home correct even if the option write is rejected.
+ * Polylang 3.7+ keeps its options in memory and writes them back on shutdown
+ * (priority 1000), so the value is stored once, directly in the options table,
+ * after that write. The redirect and menu filter below are safety nets and
+ * also keep the English home correct while the option settles.
  *
  * @package lts
  */
@@ -41,33 +41,42 @@ function lts_en_front_page_id() {
 }
 
 /**
- * Persist Polylang `redirect_lang` as a boolean, after Polylang saves.
+ * Store Polylang `redirect_lang` once, after Polylang saves its options.
  */
 add_action( 'shutdown', function () {
-    if ( get_option( 'lts_redirect_lang_v2' ) ) {
+    if ( get_option( 'lts_redirect_lang_v3' ) ) {
         return;
     }
     if ( ! function_exists( 'pll_get_post' ) ) {
         return;
     }
 
-    $options = get_option( 'polylang' );
+    global $wpdb;
+
+    $raw     = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'polylang' ) );
+    $options = maybe_unserialize( $raw );
+
     if ( ! is_array( $options ) ) {
         return;
     }
 
-    $options['redirect_lang'] = true;
-    update_option( 'polylang', $options );
-    flush_rewrite_rules( false );
-
-    $check = get_option( 'polylang' );
-    if ( is_array( $check ) && ! empty( $check['redirect_lang'] ) ) {
-        update_option( 'lts_redirect_lang_v2', 1 );
+    if ( empty( $options['redirect_lang'] ) ) {
+        $options['redirect_lang'] = true;
+        $wpdb->update(
+            $wpdb->options,
+            [ 'option_value' => maybe_serialize( $options ) ],
+            [ 'option_name' => 'polylang' ]
+        );
+        wp_cache_delete( 'polylang', 'options' );
+        wp_cache_delete( 'alloptions', 'options' );
+        flush_rewrite_rules( false );
     }
+
+    update_option( 'lts_redirect_lang_v3', 1 );
 }, 9999 );
 
 /**
- * 301 /en/home/ to /en/ (safety net while the option settles).
+ * 301 /en/home/ to /en/.
  */
 add_action( 'template_redirect', function () {
     if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {

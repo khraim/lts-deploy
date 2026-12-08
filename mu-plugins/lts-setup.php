@@ -60,7 +60,7 @@ add_action( 'init', function () {
             $opts['default_lang']  = 'ar';
             $opts['hide_default']  = 1;
             $opts['force_lang']    = 1;
-            $opts['redirect_lang'] = 0;
+            $opts['redirect_lang'] = 1; // keep /en/ as the English home, not /en/home/
             $opts['browser']       = 0;
             $opts['rewrite']       = 1;
             $opts['media_support'] = 1;
