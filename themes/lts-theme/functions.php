@@ -130,12 +130,8 @@ add_action( 'wp_head', function () {
 add_action( 'template_redirect', function () {
     $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
     if ( $host ) {
-        error_log( 'OB_START: registering for host ' . $host );
         ob_start( function ( $buffer ) use ( $host ) {
-            $buffer = str_replace( 'http://' . $host, 'https://' . $host, $buffer );
-            return $buffer . '<!-- OB_START_RAN -->';
+            return str_replace( 'http://' . $host, 'https://' . $host, $buffer );
         } );
-    } else {
-        error_log( 'OB_START: no host' );
     }
 }, 1 );
