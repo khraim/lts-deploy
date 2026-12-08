@@ -79,6 +79,23 @@ add_action( 'admin_init', function () {
 }, 20 );
 
 /**
+ * Force HTTPS for all enqueued assets (mixed content fix for reverse proxy).
+ */
+add_filter( 'script_loader_src', function ( $src ) {
+    if ( is_string( $src ) ) {
+        $src = str_replace( 'http://', 'https://', $src );
+    }
+    return $src;
+}, 999 );
+
+add_filter( 'style_loader_src', function ( $src ) {
+    if ( is_string( $src ) ) {
+        $src = str_replace( 'http://', 'https://', $src );
+    }
+    return $src;
+}, 999 );
+
+/**
  * Upgrade insecure requests (mixed content fix for reverse proxy).
  */
 add_action( 'wp_head', function () {
