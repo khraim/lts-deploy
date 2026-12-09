@@ -110,6 +110,34 @@ add_filter( 'rank_math/frontend/canonical', function () {
 }, 20 );
 
 /**
+ * Canonical link: Rank Math's head canonical does not render in this
+ * configuration, so emit it ourselves (after its head block) and remove
+ * Rank Math's canonical action to avoid duplicates if it ever fires.
+ */
+add_action( 'wp', function () {
+	if ( isset( rank_math()->head ) && is_object( rank_math()->head ) ) {
+		remove_action( 'rank_math/head', [ rank_math()->head, 'canonical' ], 20 );
+	}
+}, 20 );
+
+add_action( 'wp_head', function () {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$url = '';
+	if ( is_front_page() && function_exists( 'pll_home_url' ) && function_exists( 'pll_current_language' ) ) {
+		$url = pll_home_url( pll_current_language( 'slug' ) );
+	} elseif ( is_singular() ) {
+		$url = (string) get_permalink();
+	}
+
+	if ( $url ) {
+		printf( '<link rel="canonical" href="%s" />' . "\n", esc_url( $url ) );
+	}
+}, 25 );
+
+/**
  * School structured data (static facts already published on the site).
  */
 add_action( 'wp_head', function () {
