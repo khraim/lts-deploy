@@ -250,6 +250,10 @@ add_action( 'init', function () {
 	] );
 	update_option( 'rank-math-options-titles', $titles );
 
+	// Rank Math caches generated sitemaps in transients; clear stale ones.
+	global $wpdb;
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_sitemap_%'" );
+
 	flush_rewrite_rules( false );
 	update_option( 'lts_seo_v1', 1 );
 }, 60 );
