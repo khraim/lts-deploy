@@ -256,4 +256,21 @@ add_action( 'init', function () {
 
 	flush_rewrite_rules( false );
 	update_option( 'lts_seo_v1', 1 );
+	$GLOBALS['lts_seo_fresh'] = true;
 }, 60 );
+
+/**
+ * Persist rewrite rules on the next request after activation. Rank Math's
+ * sitemap rules are only registered once the plugin itself has loaded,
+ * which is not the case in the request that flips the registration skip.
+ */
+add_action( 'init', function () {
+	if ( ! get_option( 'lts_seo_v1' ) || get_option( 'lts_seo_flush_v1' ) ) {
+		return;
+	}
+	if ( ! empty( $GLOBALS['lts_seo_fresh'] ) ) {
+		return;
+	}
+	flush_rewrite_rules( false );
+	update_option( 'lts_seo_flush_v1', 1 );
+}, 70 );
